@@ -1,0 +1,85 @@
+------------------------------------------
+ME103 - Experimentation and Measurements
+Lab 3 Skeleton Code
+Dylan Lee, Dept. of Mechanical Engineering
+------------------------------------------
+This folder contains skeleton code to help you perform the calibrations for Lab 3.
+
+MAKE SURE THAT ALL RAW DATA FROM THE EXPERIMENT AND ALL SCRIPT PROVIDED ARE IN THE SAME FOLDER. The scripts will not run otherwise.
+
+
+------------------------------------------
+           Preprocessing Data
+------------------------------------------
+Use the script preprocess_skeleton.m
+
+1. Rename your data files for the 10 calibration runs with filenames "lab3_calibration[TRIAL_NO].xlsx", for example "lab3_calibration4.xlsx" for the fourth calibration run. This ensures that the preprocessing script can read the files. Alternatively, change line 17 of the script to reflect your filenames.
+
+2. Make sure to zero the encoder data for each trial (line 21) the way you discussed in Question 1.1.
+
+3. Make sure to convert the encoder data to meters (line 24)
+
+4. Once you've filled it in, run the script.
+
+The reason we perform this preprocessing is because MATLAB can load saved workspaces much faster than it can read matrices from .xlsx files. This time difference is especially pronounced for the hundreds of thousands of data points you collect for the calibrations.
+
+
+
+------------------------------------------
+         Strain Gauge Calibration
+------------------------------------------
+Use the script sg_calibration_skeleton.m
+
+1. Found in lines 20-28 are the lines in which the calibration is performed
+
+2. Look at the MathWorks documentation for the polyfit function so that you can fill in the arguments for the function in line 20.
+
+3. Make sure you understand what the outputs, "pfit_sg" and "S_sg" represent.
+
+4. Look at the MathWorks documentation for the polyval function so that you can fill in the arguments for the function in line 27.
+
+5. Make sure you understand what the second output, "delta" represents.
+
+6. Calculate the uncertainty of the strain gauge, "unc_sg", using delta.
+
+7. Create your calibration plot in lines 32-41.
+
+
+
+------------------------------------------
+        Accelerometer Calibration
+------------------------------------------
+Use the script accel_calibration.m
+
+1. Before calibrating, we must differentiate the encoder data twice (think about why this is!)
+
+2. Fill in line 44 by numerically differentiating the encoder displacement data.
+
+3. Fill in line 69 by numerically differentiating the encoder velocity data.
+
+4. Run the section to check that your data is smoothed without attenuating the peaks of the data. If the data looks like it isn't smooth, increase the smooth span. If it looks like the peaks are attenuated, decrease the smooth span. Note that the first 10 figures will be the displacement (smoothed and not smoothed), the second 10 figures will be the velocity (smoothed and not smoothed), and the last 10 figures will be the acceleration (smoothed and not smoothed).
+
+5. Perform the calibration in lines 103-111 just like you did for the strain gauge. Note that you can't calibrate the raw accelerometer data against the differentiated encoder data! We truncated the encoder data while processing, so we need to use the truncated accelerometer data too.
+
+6. Create your calibration plot using lines 115-124.
+
+
+
+------------------------------------------
+             LVDT Calibration
+------------------------------------------
+Use the script lvdt_calibration_skeleton.m
+
+1. Before calibrating, we must process the LVDT data (think about why this is!)
+
+2. Fill in line 33 with the appropriate chunk size.
+
+3. In line 64, begin your code to extract the amplitude and phase of the input and output signals.
+
+4. Next, fill in the code to determine the magnitude of the output signal.
+
+5. Then, fill in the code to determine whether the input and output are in phase or out of phase.
+
+6. Perform the calibration in the "Calibrate" section just as you have for the strain gauge and accelerometer. Again, we can't directly calibrate the LVDT data against the raw encoder data! We analyzed "chunks" of data to extract the LVDT output so we need to calibrate it against our "chunked" enccoder data.
+
+7. Lastly, create your calibration plot using the final section.
